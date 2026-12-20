@@ -2,7 +2,9 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
-import { featuredProducts, roomCategories, site } from "@/lib/site";
+import { ProductCard } from "@/components/product/ProductCard";
+import { getCategories, getProducts } from "@/lib/catalogue";
+import { site } from "@/lib/site";
 
 export default function HomePage() {
   return (
@@ -36,9 +38,9 @@ export default function HomePage() {
             Shop by room
           </h2>
           <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
-            {roomCategories.map((c) => (
+            {getCategories().map((c) => (
               <li key={c.name}>
-                <Link href={c.href} className="group block">
+                <Link href={`/category/${c.slug}`} className="group block">
                   <PlaceholderImage label={c.name} className="aspect-[3/4]" />
                   <p className="mt-4 text-lg font-medium group-hover:underline group-hover:decoration-brand group-hover:decoration-2 group-hover:underline-offset-4">
                     {c.name}
@@ -63,15 +65,9 @@ export default function HomePage() {
             </Link>
           </div>
           <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
-            {featuredProducts.map((p) => (
-              <li key={p.name}>
-                <Link href={p.href} className="group block">
-                  <PlaceholderImage label={p.name} className="aspect-square" />
-                  <p className="mt-4 font-medium group-hover:underline group-hover:decoration-brand group-hover:decoration-2 group-hover:underline-offset-4">
-                    {p.name}
-                  </p>
-                  <p className="text-sm text-muted">Details coming soon</p>
-                </Link>
+            {getProducts().slice(0, 4).map((p) => (
+              <li key={p.slug}>
+                <ProductCard product={p} />
               </li>
             ))}
           </ul>

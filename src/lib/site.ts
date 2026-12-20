@@ -26,19 +26,3 @@ export const mainNav = [
   { label: "Our story", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
-
-// Groupings taken from the product range text on the old polyset.net homepage.
-export const roomCategories = [
-  { name: "Living room", note: "Tables and chairs", href: "/products" },
-  { name: "Bathroom", note: "Laundry baskets and dustbins", href: "/products" },
-  { name: "Kitchen", note: "Modular storage containers", href: "/products" },
-  { name: "On the go", note: "BPA free bottles and tiffins", href: "/products" },
-] as const;
-
-// Product names seen on the old homepage. TODO: replace with real catalogue data (Supabase, Phase 6).
-export const featuredProducts = [
-  { name: "Ultra Soap Case", href: "/products" },
-  { name: "Crush Juicer", href: "/products" },
-  { name: "Polar Jug", href: "/products" },
-  { name: "Ocean Bottle", href: "/products" },
-] as const;
