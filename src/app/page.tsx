@@ -1,69 +1,124 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
+import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
+import { featuredProducts, roomCategories, site } from "@/lib/site";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      {/* Hero */}
+      <section className="border-b border-line">
+        <Container className="grid items-center gap-12 py-16 md:grid-cols-[1.15fr_1fr] md:py-24">
+          <div>
+            <h1 className="font-display text-[clamp(2.75rem,7vw,5.5rem)] font-bold leading-[0.98] tracking-tight">
+              Houseware for every room, since {site.foundedYear}.
+            </h1>
+            <p className="mt-8 max-w-lg text-lg text-muted">
+              Furniture, kitchen storage, bathroom essentials, bottles and tiffins for
+              everyday life.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Button href="/products">Browse products</Button>
+              <Button href="/enquiry" variant="secondary">
+                Bulk enquiry
+              </Button>
+            </div>
+          </div>
+          <PlaceholderImage label="Hero image" className="aspect-[4/5] md:aspect-[5/6]" />
+        </Container>
+      </section>
+
+      {/* Rooms */}
+      <section aria-labelledby="rooms-heading" className="py-20 md:py-28">
+        <Container>
+          <h2 id="rooms-heading" className="font-display text-3xl font-bold tracking-tight md:text-5xl">
+            Shop by room
+          </h2>
+          <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
+            {roomCategories.map((c) => (
+              <li key={c.name}>
+                <Link href={c.href} className="group block">
+                  <PlaceholderImage label={c.name} className="aspect-[3/4]" />
+                  <p className="mt-4 text-lg font-medium group-hover:underline group-hover:decoration-brand group-hover:decoration-2 group-hover:underline-offset-4">
+                    {c.name}
+                  </p>
+                  <p className="text-sm text-muted">{c.note}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Featured products */}
+      <section aria-labelledby="featured-heading" className="bg-surface py-20 md:py-28">
+        <Container>
+          <div className="flex items-end justify-between gap-6">
+            <h2 id="featured-heading" className="font-display text-3xl font-bold tracking-tight md:text-5xl">
+              Featured products
+            </h2>
+            <Link href="/products" className="hidden text-sm underline decoration-brand decoration-2 underline-offset-8 sm:block">
+              See all products
+            </Link>
+          </div>
+          <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
+            {featuredProducts.map((p) => (
+              <li key={p.name}>
+                <Link href={p.href} className="group block">
+                  <PlaceholderImage label={p.name} className="aspect-square" />
+                  <p className="mt-4 font-medium group-hover:underline group-hover:decoration-brand group-hover:decoration-2 group-hover:underline-offset-4">
+                    {p.name}
+                  </p>
+                  <p className="text-sm text-muted">Details coming soon</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Bulk enquiries */}
+      <section aria-labelledby="bulk-heading" className="bg-brand text-white">
+        <Container className="grid items-center gap-8 py-16 md:grid-cols-[1.4fr_1fr] md:py-20">
+          <div>
+            <h2 id="bulk-heading" className="font-display text-3xl font-bold tracking-tight md:text-5xl">
+              Buying for a shop or distributing Polyset?
+            </h2>
+            <p className="mt-5 max-w-xl text-lg text-white/90">
+              Send us a bulk or distributor enquiry and our team will get back to you.
+            </p>
+          </div>
+          <div className="md:justify-self-end">
+            <Button href="/enquiry" variant="light">
+              Send a bulk enquiry
+            </Button>
+          </div>
+        </Container>
+      </section>
+
+      {/* Story */}
+      <section aria-labelledby="story-heading" className="py-20 md:py-28">
+        <Container className="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+          <h2 id="story-heading" className="font-display text-3xl font-bold tracking-tight md:text-5xl">
+            Our story
+          </h2>
+          <div className="max-w-2xl space-y-5 text-lg">
+            {/* TODO: client to confirm founder name and wording (from the old polyset.net site). */}
+            <p>
+              Polyset started in {site.foundedYear} in Mumbai as a small injection moulding
+              plastics company, founded by Premraj Bafna.
+            </p>
+            <p className="text-muted">
+              Over the decades it grew into a household products business with a pan-India
+              presence.
+            </p>
+            <Link href="/about" className="inline-block underline decoration-brand decoration-2 underline-offset-8">
+              Read more
+            </Link>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }
